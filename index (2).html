@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شركة تساهيل للبيع بالتقسيط</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--ink:#12202e;--mute:#566574;--line:#d3dbe2;--main:#12384f;--on-main:#fff;--acc:#0f8a8f;--on-acc:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161d;--card:#17232d;--ink:#eaf0f4;--mute:#9fb0bd;--line:#2a3a47;--main:#8cc9d6;--on-main:#0b2230;--acc:#35b9bf;--on-acc:#062326}}
+:root[data-theme="dark"]{--bg:#0e161d;--card:#17232d;--ink:#eaf0f4;--mute:#9fb0bd;--line:#2a3a47;--main:#8cc9d6;--on-main:#0b2230;--acc:#35b9bf;--on-acc:#062326}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:560px;margin:auto;padding:26px 16px 40px}
+h1{margin:0;font-size:2.1rem;font-weight:800;color:var(--main);line-height:1.15}
+.sub{margin:6px 0 0;color:var(--mute);font-size:1.05rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.brands input{position:absolute;opacity:0;pointer-events:none}
+.brands label{display:block;text-align:center;padding:14px 4px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer}
+.brands input:checked+label{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
+.brands input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+select{width:100%;font:inherit;font-size:1.05rem;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+select:focus-visible,a.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{margin:18px 0 14px;padding:12px;border-radius:10px;background:var(--bg);color:var(--mute);font-size:.95rem}
+a.go{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.1rem;padding:14px;border-radius:10px;background:var(--main);color:var(--on-main)}
+.tabs{display:flex;gap:8px;margin-top:22px}
+.tabs button{flex:1;font-size:.95rem;font:inherit;font-weight:700;padding:12px 6px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--main);color:var(--on-main);border-color:var(--main)}
+.tabs button:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text]{width:100%;font:inherit;font-size:1.05rem;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+.note{color:var(--mute);font-size:.9rem;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>شركة تساهيل للبيع بالتقسيط</h1>
+  <p class="sub">سيارات وأجهزة منزلية ونقالات. اختر ما تحتاجه واسأل عن السعر.</p>
+  <div class="tabs" role="tablist"><button id="t1" role="tab" aria-selected="true">السيارات</button><button id="t2" role="tab" aria-selected="false">الأجهزة المنزلية</button><button id="t3" role="tab" aria-selected="false">النقالات</button></div>
+  <div class="panel" id="cars" style="margin-top:12px">
+    <h2>الماركة</h2>
+    <div class="brands">
+      <input type="radio" name="b" id="b1" value="هيونداي" checked><label for="b1">هيونداي</label>
+      <input type="radio" name="b" id="b2" value="كيا"><label for="b2">كيا</label>
+      <input type="radio" name="b" id="b3" value="مازدا"><label for="b3">مازدا</label>
+    </div>
+    <h2><label for="md">النوع</label></h2>
+    <select id="md" style="margin-bottom:20px"></select>
+    <h2><label for="yr">سنة الموديل</label></h2>
+    <select id="yr"></select>
+    <div class="msg" id="msg"></div>
+    <a class="go" id="go" href="#" target="_blank" rel="noopener">اسأل عن السعر على واتساب</a>
+  </div>
+  <div class="panel" id="app" style="margin-top:12px" hidden>
+    <h2><label for="ap">الجهاز</label></h2>
+    <select id="ap" style="margin-bottom:20px"></select>
+    <h2><label for="ab">الماركة أو الموديل (اختياري)</label></h2>
+    <input type="text" id="ab" placeholder="مثلاً: سامسونج 55 بوصة" autocomplete="off">
+    <div class="msg" id="msg2"></div>
+    <a class="go" id="go2" href="#" target="_blank" rel="noopener">اسأل عن السعر على واتساب</a>
+  </div>
+  <div class="panel" id="mob" style="margin-top:12px" hidden>
+    <h2><label for="mb">الماركة</label></h2>
+    <select id="mb" style="margin-bottom:20px"></select>
+    <h2><label for="mm">الموديل (اختياري)</label></h2>
+    <input type="text" id="mm" placeholder="مثلاً: S24 أو آيفون 15" autocomplete="off">
+    <div class="msg" id="msg3"></div>
+    <a class="go" id="go3" href="#" target="_blank" rel="noopener">اسأل عن السعر على واتساب</a>
+  </div>
+  <noscript><div class="panel"><h2>اسأل عن السعر</h2>
+    <p><a href="https://wa.me/218925170351?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%87%D9%88%D9%86%D8%AF%D8%A7%D9%8A">هيونداي</a></p>
+    <p><a href="https://wa.me/218925170351?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%83%D9%8A%D8%A7">كيا</a></p>
+    <p><a href="https://wa.me/218925170351?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%85%D8%A7%D8%B2%D8%AF%D8%A7">مازدا</a></p>
+    <p><a href="https://wa.me/218925170351?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A">أجهزة منزلية</a></p><p><a href="https://wa.me/218925170351?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D9%84%D9%86%D9%82%D8%A7%D9%84">نقالات</a></p></div></noscript>
+  <p class="note">الأسعار والأقساط نرسلها لك على واتساب.</p>
+</div>
+<script>
+var PHONE="218925170351";
+var yr=document.getElementById("yr"),md=document.getElementById("md");
+var M={"هيونداي":["أكسنت","إلنترا","سوناتا","i10","i20","i30","فيرنا","كريتا","توسان","سانتافي","فينيو","كونا","باليسيد"],"كيا":["ريو","بيكانتو","سيراتو","أوبتيما","K5","سول","سيلتوس","سبورتاج","سورينتو","كارنيفال","ستونيك","تيلورايد"],"مازدا":["مازدا 2","مازدا 3","مازدا 6","323","CX-3","CX-5","CX-9","CX-30","BT-50"]};
+function fill(){
+  var b=document.querySelector('input[name="b"]:checked').value;
+  md.innerHTML="";
+  var a=document.createElement("option");a.value="";a.textContent="كل الأنواع";md.appendChild(a);
+  M[b].forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;md.appendChild(o)});
+  var z=document.createElement("option");z.value="";z.textContent="نوع آخر";md.appendChild(z);
+}
+for(var y=2027;y>=2000;y--){var o=document.createElement("option");o.value=y;o.textContent=y;yr.appendChild(o)}
+function upd(){
+  var b=document.querySelector('input[name="b"]:checked').value;
+  var t="السلام عليكم، أريد السعر بالتقسيط لسيارة "+b+(md.value?" "+md.value:"")+" موديل "+yr.value;
+  document.getElementById("msg").textContent=t;
+  document.getElementById("go").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+}
+document.querySelectorAll('input[name="b"]').forEach(function(r){r.onchange=function(){fill();upd()}});
+yr.onchange=upd;md.onchange=upd;fill();upd();
+var AP=["ثلاجة","فريزر","غسالة ملابس","غسالة صحون","فرن وبوتجاز","مكيف","تلفزيون","سخان ماء","ميكروويف","مكنسة كهربائية","مجفف ملابس","مروحة","خلاط وأدوات مطبخ","جهاز آخر"];
+var ap=document.getElementById("ap"),ab=document.getElementById("ab");
+AP.forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;ap.appendChild(o)});
+function upd2(){
+  var t="السلام عليكم، أريد السعر بالتقسيط لـ"+ap.value+(ab.value.trim()?" "+ab.value.trim():"");
+  document.getElementById("msg2").textContent=t;
+  document.getElementById("go2").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+}
+ap.onchange=upd2;ab.oninput=upd2;upd2();
+var MB=["سامسونج","آيفون","شاومي","أوبو","ريلمي","هواوي","هونر","إنفينكس","تكنو","فيفو","نوكيا","ماركة أخرى"];
+var mb=document.getElementById("mb"),mm=document.getElementById("mm");
+MB.forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;mb.appendChild(o)});
+function upd3(){
+  var t="السلام عليكم، أريد السعر بالتقسيط لنقال "+mb.value+(mm.value.trim()?" "+mm.value.trim():"");
+  document.getElementById("msg3").textContent=t;
+  document.getElementById("go3").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+}
+mb.onchange=upd3;mm.oninput=upd3;upd3();
+function show(n){
+  document.getElementById("cars").hidden=n!=1;document.getElementById("app").hidden=n!=2;document.getElementById("mob").hidden=n!=3;
+  for(var i=1;i<=3;i++)document.getElementById("t"+i).setAttribute("aria-selected",n==i);
+}
+document.getElementById("t1").onclick=function(){show(1)};
+document.getElementById("t2").onclick=function(){show(2)};
+document.getElementById("t3").onclick=function(){show(3)};
+</script>
+</body>
+</html>
